@@ -1,0 +1,3 @@
+image_id,image_path,um_per_px,class_name,group_id,roi_path,bottom_start
+sem_001,measurement_images/category_01/sem_001.png,0.02,category_01,specimen_01,,900
+sem_002,measurement_images/category_01/sem_002.png,0.02,category_01,specimen_02,,900

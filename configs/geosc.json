@@ -1,0 +1,82 @@
+{
+  "manifest": "../data/prepared/split_manifest.csv",
+  "features_dir": "../outputs/features",
+  "output_root": "../outputs/full",
+  "dino_repo": "../third_party/dinov2",
+  "dino_weights": "../checkpoints/dinov2_vits14_pretrain.pth",
+  "device": "cuda",
+  "feature_size": 448,
+  "clusters": 2,
+  "kmeans_iterations": 50,
+  "tau": 0.15,
+  "spatial_weight": 0.05,
+  "selection": {
+    "otsu_anchor_weight": 0.2,
+    "min_score": 0.5,
+    "max_background_fraction": 0.65,
+    "threshold_mode": "background_patch_mean"
+  },
+  "epochs": 30,
+  "batch_size": 4,
+  "input_size": 512,
+  "base_channels": 32,
+  "learning_rate": 0.001,
+  "learning_rates": {
+    "segformer": 0.0001,
+    "mask2former": 0.0001
+  },
+  "threshold": 0.5,
+  "model_paths": {
+    "segformer": "../checkpoints/segformer",
+    "mask2former": "../checkpoints/mask2former"
+  },
+  "external": {
+    "cutler": {
+      "repo": "../third_party/CutLER",
+      "checkpoint": "../checkpoints/cutler.pth",
+      "config": "../third_party/CutLER/cutler/model_zoo/configs/CutLER-ImageNet/cascade_mask_rcnn_R_50_FPN.yaml"
+    },
+    "cuvler": {
+      "repo": "../third_party/CuVLER",
+      "checkpoint": "../checkpoints/cuvler.pth",
+      "config": "../third_party/CuVLER/cad/model_zoo/configs/CutVER-ImageNet/cascade_mask_rcnn_R_50_FPN_votecut_cad.yaml"
+    },
+    "u2seg": {
+      "repo": "../third_party/U2Seg",
+      "checkpoint": "../checkpoints/u2seg.pth",
+      "config": "../third_party/U2Seg/configs/COCO-PanopticSegmentation/u2seg_eval_800.yaml"
+    },
+    "stego": {
+      "repo": "../third_party/STEGO",
+      "checkpoint": "../checkpoints/stego.ckpt"
+    },
+    "votecut": {
+      "repo": "../third_party/CuVLER",
+      "vote_models": "../checkpoints/vote_models.json"
+    },
+    "unsam": {
+      "repo": "../third_party/UnSAM",
+      "checkpoint": "../checkpoints/unsam.pth",
+      "config": "../third_party/UnSAM/whole_image_segmentation/configs/maskformer2_R50_bs16_50ep.yaml"
+    }
+  },
+  "loss": {
+    "name": "partition_refine",
+    "soft_weight": 0.5,
+    "soft_confidence_min": 0.2
+  },
+  "refinement": {
+    "method": "seed_mean",
+    "mean_sigma": 0.05,
+    "edge_band_radius": 12,
+    "guide_sigma": 1.0,
+    "graph_sigma": 0.05,
+    "fg_quantile": 0.65,
+    "bg_quantile": 0.35,
+    "texture_quantile": 0.75,
+    "min_seed_contrast": 0.02,
+    "cg_rtol": 1e-06,
+    "cg_maxiter": 4000,
+    "exclude_bottom_fraction": 0.0
+  }
+}

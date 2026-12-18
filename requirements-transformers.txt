@@ -1,0 +1,4 @@
+-r requirements.txt
+transformers>=4.41,<5
+safetensors>=0.4
+timm>=0.9
